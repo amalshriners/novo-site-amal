@@ -45,8 +45,9 @@ export const MenuContainer = styled.div`
         border-bottom: 1px solid #f0f0f0;
     }
 
-    .mobile-menu-item > a {
+    .mobile-menu-item > button {
         display: block;
+        width: 100%;
         padding: 16px 20px;
         color: #374151;
         text-decoration: none;
@@ -55,9 +56,12 @@ export const MenuContainer = styled.div`
         transition: background-color 0.2s ease;
         height: auto;
         cursor: pointer;
+        background: none;
+        border: none;
+        text-align: left;
     }
 
-    .mobile-menu-item > a:hover {
+    .mobile-menu-item > button:hover {
         background-color: #f8f8f8;
         color: #111827;
     }

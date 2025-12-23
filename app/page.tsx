@@ -1,4 +1,5 @@
 import Header from "./src/components/Header";
+import Footer from "./src/components/Footer";
 import Homepage from "./src/pages/home";
 
 export default function Home() {
@@ -6,8 +7,9 @@ export default function Home() {
         <>
             <Header />
             <main>
-              <Homepage />
+                <Homepage />
             </main>
+            <Footer />
         </>
     );
 }

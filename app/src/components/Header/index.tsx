@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import amalLogo from "../../imgs/amal-logo.png";
 import userLogo from "../../imgs/user.png";
@@ -9,6 +10,8 @@ import MobileMenu from "../Menu";
 import { HeaderContainer } from "./styled";
 
 export default function Header() {
+    const router = useRouter();
+    const pathname = usePathname();
     const [mainSelection, setMainSelection] = useState("");
     const [divanSelection, setDivanSelection] = useState("");
     const [showMenuHover, setShowMenuHover] = useState(false);
@@ -30,27 +33,107 @@ export default function Header() {
         };
     }, []);
 
+    const scrollToId = (id: string) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const headerOffset = 80;
+        const y =
+            el.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: y, behavior: "smooth" });
+    };
+
+    const scrollToTop = () => {
+        requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    };
+
+    const handleGoHome = () => {
+        if (pathname === "/") {
+            scrollToTop();
+        } else {
+            router.push("/");
+        }
+    };
+
+    const handleGoAbout = () => {
+        if (pathname === "/") {
+            scrollToId("about-us");
+        } else {
+            router.push("/#about-us");
+        }
+    };
+
+    const handleGoDiretoriaAtual = () => {
+        router.push("/diretoria-atual");
+        setShowMenuHover(false);
+        setShowMenuClicked(false);
+        setShowDivanHover(false);
+        setShowDivanClicked(false);
+    };
+
+    const handleGoGaleriaPotentados = () => {
+        router.push("/galeria-potentados");
+        setShowMenuHover(false);
+        setShowMenuClicked(false);
+        setShowDivanHover(false);
+        setShowDivanClicked(false);
+    };
+
+    const handleGoEventos = () => {
+        router.push("/eventos");
+        setShowMenuHover(false);
+        setShowMenuClicked(false);
+        setShowDivanHover(false);
+        setShowDivanClicked(false);
+    };
+
+    const handleGoShakarBrasil = () => {
+        router.push("/shakar-brasil");
+        setShowMenuHover(false);
+        setShowMenuClicked(false);
+        setShowDivanHover(false);
+        setShowDivanClicked(false);
+    };
+
+    const handleGoNeedYou = () => {
+        window.open(
+            "https://www.seramal.com.br",
+            "_blank",
+            "noopener,noreferrer"
+        );
+        setShowMenuHover(false);
+        setShowMenuClicked(false);
+        setShowDivanHover(false);
+        setShowDivanClicked(false);
+    };
+
     return (
         <>
             <HeaderContainer>
                 {width > 1100 ? (
                     <header>
-                        <a href="#" onClick={(e) => e.preventDefault()}>
+                        <button
+                            type="button"
+                            className="logo-button"
+                            onClick={handleGoHome}
+                        >
                             <Image
                                 src={amalLogo}
                                 alt="Amalshriners Logo"
                                 className="img"
                             />
-                        </a>
+                        </button>
                         <nav>
                             <ul>
                                 <li className="nav-item">
-                                    <a
-                                        href="#"
-                                        onClick={(e) => e.preventDefault()}
+                                    <button
+                                        type="button"
+                                        onClick={handleGoHome}
+                                        className="nav-button"
                                     >
                                         HOME
-                                    </a>
+                                    </button>
                                 </li>
 
                                 <li className="nav-item">
@@ -91,6 +174,7 @@ export default function Header() {
                                                             setMainSelection(
                                                                 "quem-somos"
                                                             );
+                                                            handleGoAbout();
                                                             setShowMenuHover(
                                                                 false
                                                             );
@@ -166,46 +250,18 @@ export default function Header() {
                                                         >
                                                             <button
                                                                 type="button"
-                                                                onClick={() => {
-                                                                    setDivanSelection(
-                                                                        "diretoria-atual"
-                                                                    );
-                                                                    setShowMenuHover(
-                                                                        false
-                                                                    );
-                                                                    setShowMenuClicked(
-                                                                        false
-                                                                    );
-                                                                    setShowDivanHover(
-                                                                        false
-                                                                    );
-                                                                    setShowDivanClicked(
-                                                                        false
-                                                                    );
-                                                                }}
+                                                                onClick={
+                                                                    handleGoDiretoriaAtual
+                                                                }
                                                                 className="submenu-item"
                                                             >
                                                                 Diretoria atual
                                                             </button>
                                                             <button
                                                                 type="button"
-                                                                onClick={() => {
-                                                                    setDivanSelection(
-                                                                        "galeria-dos-potentados"
-                                                                    );
-                                                                    setShowMenuHover(
-                                                                        false
-                                                                    );
-                                                                    setShowMenuClicked(
-                                                                        false
-                                                                    );
-                                                                    setShowDivanHover(
-                                                                        false
-                                                                    );
-                                                                    setShowDivanClicked(
-                                                                        false
-                                                                    );
-                                                                }}
+                                                                onClick={
+                                                                    handleGoGaleriaPotentados
+                                                                }
                                                                 className="submenu-item"
                                                             >
                                                                 Galeria dos
@@ -222,17 +278,9 @@ export default function Header() {
                                                     <button
                                                         role="menuitem"
                                                         type="button"
-                                                        onClick={() => {
-                                                            setMainSelection(
-                                                                "eventos"
-                                                            );
-                                                            setShowMenuHover(
-                                                                false
-                                                            );
-                                                            setShowMenuClicked(
-                                                                false
-                                                            );
-                                                        }}
+                                                        onClick={
+                                                            handleGoEventos
+                                                        }
                                                     >
                                                         Eventos
                                                     </button>
@@ -245,19 +293,11 @@ export default function Header() {
                                                     <button
                                                         role="menuitem"
                                                         type="button"
-                                                        onClick={() => {
-                                                            setMainSelection(
-                                                                "shakar-brasil"
-                                                            );
-                                                            setShowMenuHover(
-                                                                false
-                                                            );
-                                                            setShowMenuClicked(
-                                                                false
-                                                            );
-                                                        }}
+                                                        onClick={
+                                                            handleGoShakarBrasil
+                                                        }
                                                     >
-                                                        Shakar brasil
+                                                        Shakar Brasil
                                                     </button>
                                                 </li>
 
@@ -268,17 +308,9 @@ export default function Header() {
                                                     <button
                                                         role="menuitem"
                                                         type="button"
-                                                        onClick={() => {
-                                                            setMainSelection(
-                                                                "seja-um-shriner"
-                                                            );
-                                                            setShowMenuHover(
-                                                                false
-                                                            );
-                                                            setShowMenuClicked(
-                                                                false
-                                                            );
-                                                        }}
+                                                        onClick={
+                                                            handleGoNeedYou
+                                                        }
                                                     >
                                                         Seja um Shriner
                                                     </button>
@@ -289,56 +321,68 @@ export default function Header() {
                                 </li>
 
                                 <li>
-                                    <a
-                                        href="#"
-                                        onClick={(e) => e.preventDefault()}
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            router.push("/campanhas")
+                                        }
+                                        className="nav-button"
                                     >
                                         CAMPANHAS
-                                    </a>
+                                    </button>
                                 </li>
                                 <li>
-                                    <a
-                                        href="#"
-                                        onClick={(e) => e.preventDefault()}
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            router.push("/indique-uma-crianca")
+                                        }
+                                        className="nav-button"
                                     >
                                         INDIQUE UMA CRIANÇA
-                                    </a>
+                                    </button>
                                 </li>
                                 <li>
-                                    <a
-                                        href="#"
-                                        onClick={(e) => e.preventDefault()}
+                                    <button
+                                        type="button"
+                                        onClick={() => router.push("/noticias")}
+                                        className="nav-button"
                                     >
                                         NOTÍCIAS
-                                    </a>
+                                    </button>
                                 </li>
                                 <li>
-                                    <a
-                                        href="#"
-                                        onClick={(e) => e.preventDefault()}
+                                    <button
+                                        type="button"
+                                        onClick={() => router.push("/contato")}
+                                        className="nav-button"
                                     >
                                         CONTATO
-                                    </a>
+                                    </button>
                                 </li>
                                 <li>
-                                    <a
-                                        href="#"
-                                        onClick={(e) => e.preventDefault()}
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            router.push("/area-restrita")
+                                        }
+                                        className="nav-button"
                                     >
                                         AREA RESTRITA (MVU)
-                                    </a>
+                                    </button>
                                 </li>
                                 <li className="img-no-hover">
-                                    <a
-                                        href="#"
-                                        onClick={(e) => e.preventDefault()}
+                                    <button
+                                        type="button"
+                                        onClick={() => router.push("/login")}
+                                        className="user-button"
                                     >
                                         <Image
                                             src={userLogo}
                                             alt="Icone de login"
                                             className="user-img"
                                         />
-                                    </a>
+                                    </button>
                                 </li>
                             </ul>
                         </nav>
@@ -352,11 +396,17 @@ export default function Header() {
                             ☰
                         </button>
                         <div className="mobile-spacer"></div>
-                        <Image
-                            src={amalLogo}
-                            alt="Amalshriners Logo"
-                            className="mobile-logo"
-                        />
+                        <button
+                            type="button"
+                            className="logo-button"
+                            onClick={handleGoHome}
+                        >
+                            <Image
+                                src={amalLogo}
+                                alt="Amalshriners Logo"
+                                className="mobile-logo"
+                            />
+                        </button>
                     </header>
                 )}
             </HeaderContainer>
@@ -364,6 +414,18 @@ export default function Header() {
             <MobileMenu
                 isOpen={mobileMenuOpen}
                 onClose={() => setMobileMenuOpen(false)}
+                onGoHome={handleGoHome}
+                onGoAbout={handleGoAbout}
+                onGoDiretoriaAtual={handleGoDiretoriaAtual}
+                onGoGaleriaPotentados={handleGoGaleriaPotentados}
+                onGoEventos={handleGoEventos}
+                onGoShakarBrasil={handleGoShakarBrasil}
+                onGoNeedYou={handleGoNeedYou}
+                onGoCampanhas={() => router.push("/campanhas")}
+                onGoIndique={() => router.push("/indique-uma-crianca")}
+                onGoNoticias={() => router.push("/noticias")}
+                onGoContato={() => router.push("/contato")}
+                onGoAreaRestrita={() => router.push("/area-restrita")}
             />
         </>
     );

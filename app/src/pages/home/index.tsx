@@ -1,12 +1,13 @@
 import Image from "next/image";
 import EmblaCarousel from "../../components/Carousel";
 import Eventos from "../../components/Events";
-import RedirectButton from "../../components/RedirectButton";
+import NeedYouSection from "../../components/NeedYouSection";
 import FAQAccordion from "../../components/FAQAccordion";
 import about1 from "../../imgs/about1.jpeg";
 import about2 from "../../imgs/about2.jpeg";
 import faqImg from "../../imgs/faq.png";
-import { AboutContainer, NeedYouSection, FAQSection } from "./styled";
+import dinheiroImg from "../../imgs/dinheiro.png";
+import { AboutContainer, FAQSection, CardsSection } from "./styled";
 
 export default function Homepage() {
     return (
@@ -84,27 +85,7 @@ export default function Homepage() {
                 </div>
             </AboutContainer>
 
-            <NeedYouSection id="need-you">
-                <div className="need-you-card">
-                    <div className="need-you-overlay" />
-                    <div className="need-you-content">
-                        <div className="need-you-text">
-                            <p className="need-you-kicker">
-                                Precisamos de Você!
-                            </p>
-                            <p className="need-you-title">
-                                Dê o próximo passo na sua jornada maçônica e
-                                junte-se aos Shriners hoje mesmo
-                            </p>
-                        </div>
-                        <RedirectButton
-                            name="Seja um Shriner"
-                            url="https://www.seramal.com.br"
-                            className="need-you-button"
-                        />
-                    </div>
-                </div>
-            </NeedYouSection>
+            <NeedYouSection id="need-you" />
 
             <FAQSection id="faq">
                 <div className="faq-content">
@@ -127,6 +108,94 @@ export default function Homepage() {
                     </div>
                 </div>
             </FAQSection>
+
+            <CardsSection id="cards">
+                <div className="cards-container">
+                    <div className="info-card">
+                        <div className="info-card-item">
+                            <svg
+                                className="info-card-icon"
+                                width="64"
+                                height="64"
+                                viewBox="0 0 48 48"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <circle cx="24" cy="14" r="8" fill="#FF7A18" />
+                                <path
+                                    d="M8 42C8 33.1634 15.1634 26 24 26C32.8366 26 40 33.1634 40 42"
+                                    fill="#FF7A18"
+                                />
+                            </svg>
+                            <h3 className="info-card-title">Amizade</h3>
+                            <p className="info-card-text">
+                                Os membros do Shriners International
+                                compartilham valores e qualidades comuns, mas a
+                                fraternidade também aprecia suas diferenças em
+                                personalidades, origens e interesses
+                            </p>
+                        </div>
+                        <div className="info-card-item">
+                            <svg
+                                className="info-card-icon"
+                                width="64"
+                                height="64"
+                                viewBox="0 0 48 48"
+                                fill="#FF7A18"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path
+                                    d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z"
+                                    stroke="#FF7A18"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                                <path
+                                    d="M16 28C16 28 19 33 24 33C29 33 32 28 32 28"
+                                    stroke="#ffffff"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                                <circle
+                                    cx="17"
+                                    cy="19"
+                                    r="1.5"
+                                    fill="#ffffff"
+                                />
+                                <circle
+                                    cx="31"
+                                    cy="19"
+                                    r="1.5"
+                                    fill="#ffffff"
+                                />
+                            </svg>
+                            <h3 className="info-card-title">Diversão</h3>
+                            <p className="info-card-text">
+                                As possibilidades de se divertir como um Shriner
+                                são infinitas, e costuma-se dizer que nossos
+                                membros são os "primeiros a se divertir".
+                            </p>
+                        </div>
+                        <div className="info-card-item">
+                            <Image
+                                src={dinheiroImg}
+                                alt="Ícone de Filantropia"
+                                className="info-card-icon"
+                                width={64}
+                                height={64}
+                            />
+                            <h3 className="info-card-title">Filantropia</h3>
+                            <p className="info-card-text">
+                                A fraternidade estabeleceu o Shriners Children's
+                                como sua filantropia oficial em 1922 e continua
+                                a apoiá-lo até hoje.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </CardsSection>
         </>
     );
 }

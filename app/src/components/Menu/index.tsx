@@ -7,11 +7,35 @@ import { MenuContainer } from "./styled";
 interface MobileMenuProps {
     isOpen?: boolean;
     onClose?: () => void;
+    onGoHome: () => void;
+    onGoAbout: () => void;
+    onGoDiretoriaAtual: () => void;
+    onGoGaleriaPotentados: () => void;
+    onGoEventos: () => void;
+    onGoShakarBrasil: () => void;
+    onGoNeedYou: () => void;
+    onGoCampanhas: () => void;
+    onGoIndique: () => void;
+    onGoNoticias: () => void;
+    onGoContato: () => void;
+    onGoAreaRestrita: () => void;
 }
 
 export default function MobileMenu({
     isOpen = false,
     onClose,
+    onGoHome,
+    onGoAbout,
+    onGoDiretoriaAtual,
+    onGoGaleriaPotentados,
+    onGoEventos,
+    onGoShakarBrasil,
+    onGoNeedYou,
+    onGoCampanhas,
+    onGoIndique,
+    onGoNoticias,
+    onGoContato,
+    onGoAreaRestrita,
 }: MobileMenuProps) {
     const [showAmalMenu, setShowAmalMenu] = useState(false);
     const [showDivan, setShowDivan] = useState(false);
@@ -39,9 +63,15 @@ export default function MobileMenu({
             <nav className={`mobile-menu-nav ${isOpen ? "open" : "closed"}`}>
                 <ul className="mobile-menu-list">
                     <li className="mobile-menu-item">
-                        <a href="" onClick={handleMenuItemClick}>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                onGoHome();
+                                handleMenuItemClick();
+                            }}
+                        >
                             HOME
-                        </a>
+                        </button>
                     </li>
 
                     <li className="mobile-menu-item">
@@ -67,7 +97,10 @@ export default function MobileMenu({
                                 <li className="mobile-submenu-item">
                                     <button
                                         className="mobile-submenu-button"
-                                        onClick={handleMenuItemClick}
+                                        onClick={() => {
+                                            onGoAbout();
+                                            handleMenuItemClick();
+                                        }}
                                     >
                                         Quem somos
                                     </button>
@@ -96,9 +129,10 @@ export default function MobileMenu({
                                             <li className="mobile-sub-submenu-item">
                                                 <button
                                                     className="mobile-sub-submenu-button"
-                                                    onClick={
-                                                        handleMenuItemClick
-                                                    }
+                                                    onClick={() => {
+                                                        onGoDiretoriaAtual();
+                                                        handleMenuItemClick();
+                                                    }}
                                                 >
                                                     Diretoria atual
                                                 </button>
@@ -106,9 +140,10 @@ export default function MobileMenu({
                                             <li className="mobile-sub-submenu-item">
                                                 <button
                                                     className="mobile-sub-submenu-button"
-                                                    onClick={
-                                                        handleMenuItemClick
-                                                    }
+                                                    onClick={() => {
+                                                        onGoGaleriaPotentados();
+                                                        handleMenuItemClick();
+                                                    }}
                                                 >
                                                     Galeria dos potentados
                                                 </button>
@@ -120,7 +155,10 @@ export default function MobileMenu({
                                 <li className="mobile-submenu-item">
                                     <button
                                         className="mobile-submenu-button"
-                                        onClick={handleMenuItemClick}
+                                        onClick={() => {
+                                            onGoEventos();
+                                            handleMenuItemClick();
+                                        }}
                                     >
                                         Eventos
                                     </button>
@@ -129,7 +167,10 @@ export default function MobileMenu({
                                 <li className="mobile-submenu-item">
                                     <button
                                         className="mobile-submenu-button"
-                                        onClick={handleMenuItemClick}
+                                        onClick={() => {
+                                            onGoShakarBrasil();
+                                            handleMenuItemClick();
+                                        }}
                                     >
                                         Shakar brasil
                                     </button>
@@ -138,7 +179,10 @@ export default function MobileMenu({
                                 <li className="mobile-submenu-item">
                                     <button
                                         className="mobile-submenu-button"
-                                        onClick={handleMenuItemClick}
+                                        onClick={() => {
+                                            onGoNeedYou();
+                                            handleMenuItemClick();
+                                        }}
                                     >
                                         Seja um Shriner
                                     </button>
@@ -148,33 +192,63 @@ export default function MobileMenu({
                     </li>
 
                     <li className="mobile-menu-item">
-                        <a href="" onClick={handleMenuItemClick}>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                onGoCampanhas();
+                                handleMenuItemClick();
+                            }}
+                        >
                             CAMPANHAS
-                        </a>
+                        </button>
                     </li>
 
                     <li className="mobile-menu-item">
-                        <a href="" onClick={handleMenuItemClick}>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                onGoIndique();
+                                handleMenuItemClick();
+                            }}
+                        >
                             INDIQUE UMA CRIANÇA
-                        </a>
+                        </button>
                     </li>
 
                     <li className="mobile-menu-item">
-                        <a href="" onClick={handleMenuItemClick}>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                onGoNoticias();
+                                handleMenuItemClick();
+                            }}
+                        >
                             NOTÍCIAS
-                        </a>
+                        </button>
                     </li>
 
                     <li className="mobile-menu-item">
-                        <a href="" onClick={handleMenuItemClick}>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                onGoContato();
+                                handleMenuItemClick();
+                            }}
+                        >
                             CONTATO
-                        </a>
+                        </button>
                     </li>
 
                     <li className="mobile-menu-item">
-                        <a href="" onClick={handleMenuItemClick}>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                onGoAreaRestrita();
+                                handleMenuItemClick();
+                            }}
+                        >
                             AREA RESTRITA (MVU)
-                        </a>
+                        </button>
                     </li>
                 </ul>
             </nav>

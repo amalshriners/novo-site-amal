@@ -43,13 +43,18 @@ export const HeaderContainer = styled.div`
         color: #374151;
     }
 
-    & > header a {
+    & > header a,
+    & > header .nav-button,
+    & > header .logo-button,
+    & > header .user-button {
         text-align: center;
         font-size: 14px;
         font-weight: 500;
         color: #374151;
         cursor: pointer;
         text-decoration: none;
+        background: none;
+        border: none;
     }
 
     & > header li:hover {
@@ -210,6 +215,12 @@ export const HeaderContainer = styled.div`
         .mobile-logo {
             width: 60px;
             max-height: 60px;
+        }
+
+        .logo-button {
+            background: none;
+            border: none;
+            padding: 0;
         }
 
         .menu-toggle {
