@@ -411,3 +411,45 @@ export const CardsSection = styled.section`
         }
     }
 `;
+
+export const ContactSection = styled.section`
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .contact-title {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #022147;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        line-height: 1.2;
+    }
+
+    @media (max-width: 1024px) {
+        padding: 50px 20px;
+
+        .contact-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        padding: 40px 20px;
+
+        .contact-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        padding: 32px 16px;
+
+        .contact-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+    }
+`;

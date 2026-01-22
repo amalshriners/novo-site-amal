@@ -335,7 +335,7 @@ export default function Header() {
                                     <button
                                         type="button"
                                         onClick={() =>
-                                            router.push("/indique-uma-crianca")
+                                            router.push("/indique-paciente")
                                         }
                                         className="nav-button"
                                     >
@@ -422,7 +422,7 @@ export default function Header() {
                 onGoShakarBrasil={handleGoShakarBrasil}
                 onGoNeedYou={handleGoNeedYou}
                 onGoCampanhas={() => router.push("/campanhas")}
-                onGoIndique={() => router.push("/indique-uma-crianca")}
+                onGoIndique={() => router.push("/indique-paciente")}
                 onGoNoticias={() => router.push("/noticias")}
                 onGoContato={() => router.push("/contato")}
                 onGoAreaRestrita={() => router.push("/area-restrita")}

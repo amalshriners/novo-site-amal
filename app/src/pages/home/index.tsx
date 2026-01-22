@@ -7,7 +7,13 @@ import about1 from "../../imgs/about1.jpeg";
 import about2 from "../../imgs/about2.jpeg";
 import faqImg from "../../imgs/faq.png";
 import dinheiroImg from "../../imgs/dinheiro.png";
-import { AboutContainer, FAQSection, CardsSection } from "./styled";
+import {
+    AboutContainer,
+    FAQSection,
+    CardsSection,
+    ContactSection,
+} from "./styled";
+import Forms from "../../components/Form";
 
 export default function Homepage() {
     return (
@@ -196,6 +202,11 @@ export default function Homepage() {
                     </div>
                 </div>
             </CardsSection>
+
+            <ContactSection>
+                <h2 className="contact-title">Entre em Contato</h2>
+                <Forms type="contact" />
+            </ContactSection>
         </>
     );
 }
